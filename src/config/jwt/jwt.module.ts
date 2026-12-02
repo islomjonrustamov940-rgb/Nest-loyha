@@ -1,7 +1,18 @@
-import { Module } from '@nestjs/common';
+import { Global, Module } from '@nestjs/common';
+import { JwtModule as NestJwtModule } from '@nestjs/jwt';
 import { JwtService } from './jwt.service.js';
 
+
+@Global()
 @Module({
-  providers: [JwtService]
+  imports: [NestJwtModule.register({
+    secret: '<Islomjon>',
+    signOptions: { expiresIn: '10'}
+  })],
+
+
+    providers: [JwtService],
+    exports: [JwtService]
+
 })
 export class JwtModule {}
